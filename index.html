@@ -1,0 +1,1923 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Party Fela designs and builds kids' parties, baby showers, and corporate events across Miami-Dade and Broward." />
+<meta name="theme-color" content="#FF4FA8" />
+<!-- DRAFT: build notes and placeholders are still on the page. Remove this
+     line the day it goes live so search engines can index it. -->
+<meta name="robots" content="noindex, nofollow" />
+<title>Party Fela &mdash; Miami Event Styling</title>
+
+<style>
+  /* ============================================================
+     TOKENS
+     Colors sampled from the Party Fela logo: the pink→mango
+     gradient, the butter blob, the crimson lettering.
+     Light is the base; dark redefines tokens only.
+     ============================================================ */
+  :root {
+    /* brand, straight off the logo */
+    --pink:        #FF4FA8;
+    --pink-deep:   #EE2E92;
+    --coral:       #FF7E96;
+    --mango:       #FFA85F;
+    --gold:        #FFCB55;
+    --butter:      #F2EDB8;
+    --crimson:     #E4174F;
+
+    /* deep end of the same family, used on the corporate section */
+    /* Kept deep across the whole range &mdash; the mesh drifts through all
+       four, so the lightest one still has to hold white body text. */
+    --deep-1:      #3A0F44;
+    --deep-2:      #5E1450;
+    --deep-3:      #8E1A5F;
+    --deep-4:      #B02F58;
+
+    /* surfaces &mdash; three tones so no two neighbouring sections match */
+    --ground:      #FFFCF6;
+    --ground-2:    #FDF4E7;
+    --ground-3:    #FCEEF2;
+    --surface:     #FFFFFF;
+    --ink:         #2E1A2B;
+    --ink-soft:    #6E5468;
+    --line:        #EFE0D6;
+    --line-soft:   #F6ECE2;
+
+    /* the gradient system */
+    --grad-brand:  linear-gradient(115deg, #FF4FA8 0%, #FF7E96 38%, #FFA85F 72%, #FFCB55 100%);
+    --grad-deep:   linear-gradient(120deg, #4A1552 0%, #8E1A5F 52%, #C2375C 100%);
+    --grad-rule:   linear-gradient(90deg, #FF4FA8, #FF7E96 35%, #FFA85F 70%, #FFCB55);
+    /* Palindromic: both ends are the same pink, so tiling it for the
+       flow animation joins seamlessly instead of showing a hard seam. */
+    --grad-flow:   linear-gradient(90deg, #FF4FA8 0%, #FF7E96 16%, #FFA85F 33%, #FFCB55 50%, #FFA85F 67%, #FF7E96 84%, #FF4FA8 100%);
+
+    --on-grad:     #FFFFFF;
+    --on-grad-dim: rgba(255,255,255,.78);
+
+    --shadow:      0 1px 2px rgba(46,26,43,.05), 0 14px 34px -14px rgba(46,26,43,.18);
+    --shadow-lift: 0 2px 6px rgba(46,26,43,.07), 0 28px 56px -18px rgba(46,26,43,.28);
+    --shadow-glow: 0 24px 60px -20px rgba(238,46,146,.45);
+
+    --font-display: "Futura", "Avenir Next", "Avenir", "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-ui: "Avenir Next", "Avenir", "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+
+    --wrap: 1200px;
+    --gutter: clamp(1.25rem, 5vw, 3.5rem);
+    --section-y: clamp(4.5rem, 9vw, 8rem);
+    --radius: 18px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --pink:        #FF6FBB;
+      --pink-deep:   #FF4FA8;
+      --coral:       #FF93A6;
+      --mango:       #FFB673;
+      --gold:        #FFD672;
+      --butter:      #F2EDB8;
+      --crimson:     #FF4E7A;
+
+      --deep-1:      #2E0C36;
+      --deep-2:      #611142;
+      --deep-3:      #8C2745;
+      --deep-4:      #B34A5C;
+
+      --ground:      #17101B;
+      --ground-2:    #1F1626;
+      --ground-3:    #251429;
+      --surface:     #241A2C;
+      --ink:         #FBF3EC;
+      --ink-soft:    #BCA5B8;
+      --line:        #3B2A42;
+      --line-soft:   #2C1F35;
+
+      --grad-brand:  linear-gradient(115deg, #FF4FA8 0%, #FF7E96 38%, #FFA85F 72%, #FFCB55 100%);
+      --grad-deep:   linear-gradient(120deg, #2E0C36 0%, #611142 52%, #8C2745 100%);
+      --grad-rule:   linear-gradient(90deg, #FF4FA8, #FF7E96 35%, #FFA85F 70%, #FFCB55);
+
+      --on-grad:     #FFFFFF;
+      --on-grad-dim: rgba(255,255,255,.76);
+
+      --shadow:      0 1px 2px rgba(0,0,0,.45), 0 14px 34px -14px rgba(0,0,0,.65);
+      --shadow-lift: 0 2px 6px rgba(0,0,0,.5),  0 28px 56px -18px rgba(0,0,0,.75);
+      --shadow-glow: 0 24px 60px -20px rgba(255,79,168,.35);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --pink:        #FF6FBB;
+    --pink-deep:   #FF4FA8;
+    --coral:       #FF93A6;
+    --mango:       #FFB673;
+    --gold:        #FFD672;
+    --butter:      #F2EDB8;
+    --crimson:     #FF4E7A;
+
+    --deep-1:      #24092C;
+    --deep-2:      #430D38;
+    --deep-3:      #611142;
+    --deep-4:      #82234A;
+
+    --ground:      #17101B;
+    --ground-2:    #1F1626;
+    --ground-3:    #251429;
+    --surface:     #241A2C;
+    --ink:         #FBF3EC;
+    --ink-soft:    #BCA5B8;
+    --line:        #3B2A42;
+    --line-soft:   #2C1F35;
+
+    --grad-brand:  linear-gradient(115deg, #FF4FA8 0%, #FF7E96 38%, #FFA85F 72%, #FFCB55 100%);
+    --grad-deep:   linear-gradient(120deg, #2E0C36 0%, #611142 52%, #8C2745 100%);
+    --grad-rule:   linear-gradient(90deg, #FF4FA8, #FF7E96 35%, #FFA85F 70%, #FFCB55);
+
+    --on-grad:     #FFFFFF;
+    --on-grad-dim: rgba(255,255,255,.76);
+
+    --shadow:      0 1px 2px rgba(0,0,0,.45), 0 14px 34px -14px rgba(0,0,0,.65);
+    --shadow-lift: 0 2px 6px rgba(0,0,0,.5),  0 28px 56px -18px rgba(0,0,0,.75);
+    --shadow-glow: 0 24px 60px -20px rgba(255,79,168,.35);
+  }
+
+  /* ============================================================
+     BASE
+     ============================================================ */
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  p { margin: 0; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2.5px solid var(--pink-deep);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap {
+    max-width: var(--wrap);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .section { padding-block: var(--section-y); position: relative; }
+
+  .eyebrow {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--pink-deep);
+    margin: 0;
+  }
+
+  .lede {
+    font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+    color: var(--ink-soft);
+    max-width: 58ch;
+  }
+
+  /* gradient text, used once or twice &mdash; never everywhere */
+  .grad-text {
+    background: var(--grad-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ============================================================
+     WAVE DIVIDERS
+     Sits at the top of a section, filled with the PREVIOUS section's
+     colour, so the section above appears to spill into this one. Doing
+     it this way means it also works over the gradient + mesh sections,
+     where a solid shape butted underneath would seam.
+     The lobes echo the blob in her logo rather than a generic sine wave.
+     ============================================================ */
+  .wave-top {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    line-height: 0;
+    pointer-events: none;
+  }
+  .wave-top svg {
+    display: block;
+    width: 100%;
+    height: clamp(34px, 4.5vw, 66px);
+  }
+  .wave-top path { fill: var(--wave-fill, var(--ground)); }
+  .wave-top--flip { transform: scaleX(-1); }
+
+  .from-ground  { --wave-fill: var(--ground); }
+  .from-ground2 { --wave-fill: var(--ground-2); }
+  .from-ground3 { --wave-fill: var(--ground-3); }
+
+  /* One flow keyframe drives every small gradient on the page, so the
+     lines and chips read as the same living material as the big meshes. */
+  @keyframes flow-x {
+    from { background-position: 0% 50%; }
+    to   { background-position: 200% 50%; }
+  }
+
+  .rule {
+    height: 3px;
+    border: 0;
+    margin: 0;
+    background: var(--grad-flow);
+    background-size: 200% 100%;
+    animation: flow-x 14s linear infinite;
+  }
+
+  /* ============================================================
+     BUTTONS
+     ============================================================ */
+  .btn {
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    padding: 0.95rem 1.7rem;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: transform .2s cubic-bezier(.2,.8,.3,1), box-shadow .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn--grad {
+    background: var(--grad-brand);
+    background-size: 180% 100%;
+    background-position: 0% 50%;
+    color: #FFFFFF;
+    box-shadow: var(--shadow-glow);
+    transition: transform .2s cubic-bezier(.2,.8,.3,1), box-shadow .2s ease, background-position .5s ease;
+  }
+  .btn--grad:hover { transform: translateY(-2px); background-position: 100% 50%; }
+  .btn--ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn--ghost:hover { border-color: var(--pink-deep); color: var(--pink-deep); transform: translateY(-2px); }
+  .btn--light {
+    background: #FFFFFF;
+    color: #8E1A5F;
+  }
+  .btn--light:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
+
+  /* ============================================================
+     LOGO &mdash; drops in from assets/logo.png; the fallback below
+     stands in until that file exists so nothing looks broken.
+     ============================================================ */
+  .logo { display: block; }
+  .logo--mark { width: 44px; height: 44px; border-radius: 11px; box-shadow: var(--shadow); }
+  .logo--hero {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 28px;
+    box-shadow: var(--shadow-lift);
+  }
+  .logo--foot { width: 84px; height: 84px; border-radius: 18px; }
+
+  .logo-fb {
+    background: var(--grad-brand);
+    display: grid;
+    place-content: center;
+    text-align: center;
+    aspect-ratio: 1;
+    padding: 8%;
+    color: var(--crimson);
+  }
+  .logo-fb span {
+    display: block;
+    background: var(--butter);
+    border-radius: 44% 56% 52% 48% / 56% 44% 56% 44%;
+    padding: 16% 12%;
+  }
+  .logo-fb b {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(0.95rem, 8cqw, 2.6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    display: block;
+  }
+  .logo-fb i {
+    font-family: var(--font-ui);
+    font-style: normal;
+    font-weight: 700;
+    font-size: clamp(0.34rem, 2.5cqw, 0.7rem);
+    letter-spacing: 0.16em;
+    display: block;
+    margin-top: 0.5em;
+  }
+  .logo--mark.logo-fb { border-radius: 11px; container-type: inline-size; }
+  .logo--hero.logo-fb { border-radius: 28px; container-type: inline-size; }
+  .logo--foot.logo-fb { border-radius: 18px; container-type: inline-size; }
+
+  /* ============================================================
+     NAV
+     ============================================================ */
+  .announce {
+    background: var(--grad-flow);
+    background-size: 200% 100%;
+    animation: flow-x 20s linear infinite;
+    color: #FFFFFF;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+    padding: 0.7rem 1rem;
+  }
+  .announce a { color: #FFFFFF; text-underline-offset: 3px; }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--ground) 86%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 0.75rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1875rem;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .nav__links a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    padding-block: 0.25rem;
+    border-bottom: 2px solid transparent;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .nav__links a:hover { color: var(--ink); border-bottom-color: var(--pink); }
+  .nav .btn { padding: 0.65rem 1.25rem; font-size: 0.875rem; }
+
+  @media (max-width: 900px) { .nav__links { display: none; } }
+
+  /* ============================================================
+     HERO &mdash; ambient gradient aura, slow. The only ambient motion
+     on the page; everything else stays still.
+     ============================================================ */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 7vw, 6rem) clamp(4rem, 8vw, 6.5rem);
+    isolation: isolate;
+  }
+  /* The live mesh. Sits over the CSS gradient, which stays as the
+     fallback for anything without WebGL. */
+  .mesh {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  .mesh.is-live { opacity: 1; }
+  .hero .mesh { z-index: -1; }
+  .corp .mesh { z-index: 0; }
+  .corp > .wrap { position: relative; z-index: 1; }
+
+  /* Once the mesh is running the static blobs would only muddy it. */
+  .hero.mesh-live .aura { display: none; }
+
+  .aura {
+    position: absolute;
+    inset: -20% -10%;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .aura i {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    filter: blur(72px);
+    opacity: .5;
+    will-change: transform;
+  }
+  .aura i:nth-child(1) {
+    width: 46vw; height: 46vw; max-width: 640px; max-height: 640px;
+    left: 46%; top: -6%;
+    background: radial-gradient(circle, var(--pink) 0%, transparent 68%);
+    animation: drift-a 34s ease-in-out infinite alternate;
+  }
+  .aura i:nth-child(2) {
+    width: 40vw; height: 40vw; max-width: 560px; max-height: 560px;
+    left: 62%; top: 26%;
+    background: radial-gradient(circle, var(--gold) 0%, transparent 68%);
+    animation: drift-b 42s ease-in-out infinite alternate;
+  }
+  .aura i:nth-child(3) {
+    width: 34vw; height: 34vw; max-width: 460px; max-height: 460px;
+    left: -6%; top: 40%;
+    background: radial-gradient(circle, var(--coral) 0%, transparent 68%);
+    animation: drift-c 38s ease-in-out infinite alternate;
+  }
+  @keyframes drift-a { to { transform: translate3d(-7%, 9%, 0) scale(1.12); } }
+  @keyframes drift-b { to { transform: translate3d(-12%, -8%, 0) scale(1.08); } }
+  @keyframes drift-c { to { transform: translate3d(9%, -10%, 0) scale(1.14); } }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.75rem, 6.4vw, 5rem);
+    margin-block: 1.25rem 1.5rem;
+  }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 2.25rem; }
+  .hero__logo { display: flex; justify-content: center; }
+
+  @media (max-width: 900px) {
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__logo { order: -1; }
+    .logo--hero { max-width: 260px; }
+  }
+
+  /* ============================================================
+     FULL-BLEED PHOTO BAND
+     ============================================================ */
+  .band { padding-inline: var(--gutter); }
+  .band .frame {
+    max-width: 1400px;
+    margin-inline: auto;
+    aspect-ratio: 21 / 9;
+    border-radius: 24px;
+  }
+  @media (max-width: 700px) { .band .frame { aspect-ratio: 4 / 3; } }
+
+  /* ============================================================
+     PLACEHOLDER FRAMES &mdash; double as a shot list
+     ============================================================ */
+  .frame {
+    position: relative;
+    border: 2px dashed var(--line);
+    border-radius: var(--radius);
+    background: var(--ground-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    overflow: hidden;
+  }
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--grad-brand);
+    opacity: .07;
+    pointer-events: none;
+  }
+  .frame__label {
+    position: relative;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    line-height: 1.55;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--ink-soft);
+    text-align: center;
+    max-width: 28ch;
+  }
+  .frame__tag {
+    display: block;
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--pink-deep);
+    margin-bottom: 0.5rem;
+  }
+  .frame--onDark { border-color: rgba(255,255,255,.32); background: rgba(0,0,0,.16); }
+  .frame--onDark::before { opacity: .1; }
+  .frame--onDark .frame__label { color: var(--on-grad-dim); }
+  .frame--onDark .frame__tag { color: var(--gold); }
+
+  /* ============================================================
+     STRIP
+     ============================================================ */
+  .strip { background: var(--ground-2); border-block: 1px solid var(--line-soft); }
+  .strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 2.5rem;
+    padding-block: 1.25rem;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    text-align: center;
+  }
+  .strip__inner span { display: inline-flex; align-items: center; gap: 0.65rem; }
+  .strip__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--grad-brand); }
+
+  /* ============================================================
+     SECTION HEAD
+     ============================================================ */
+  .head {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    max-width: 46rem;
+    margin-bottom: clamp(2.5rem, 4vw, 3.5rem);
+  }
+  .head h2 { font-size: clamp(2.125rem, 4vw, 3.25rem); }
+
+  /* ============================================================
+     SERVICE CARDS
+     ============================================================ */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    transition: transform .24s cubic-bezier(.2,.8,.3,1), box-shadow .24s ease;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lift); }
+  .card__top { position: relative; }
+  .card__top .frame { border: 0; border-radius: 0; aspect-ratio: 5 / 4; }
+  .card__accent {
+    height: 4px;
+    background: var(--grad-flow);
+    background-size: 200% 100%;
+    animation: flow-x 16s linear infinite;
+  }
+  .card__body { padding: 1.5rem 1.5rem 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+  .card h3 { font-size: 1.4375rem; }
+  .card p { color: var(--ink-soft); font-size: 0.9688rem; }
+  .card__price {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding-top: 0.85rem;
+    margin-top: auto;
+    border-top: 1px solid var(--line-soft);
+  }
+  @media (max-width: 880px) { .cards { grid-template-columns: 1fr; } }
+
+  /* ============================================================
+     CORPORATE &mdash; the tonal shift, same gradient family, dark
+     ============================================================ */
+  .corp {
+    background: var(--grad-deep);
+    color: var(--on-grad);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .corp .eyebrow { color: var(--gold); }
+  .corp .lede { color: var(--on-grad-dim); }
+  .corp__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .corp__points { list-style: none; padding: 0; margin: 2.25rem 0 0; display: grid; gap: 1.5rem; }
+  .corp__points li { display: grid; gap: 0.35rem; padding-left: 1.25rem; border-left: 2px solid var(--gold); }
+  .corp__points h3 { font-size: 1.0625rem; }
+  .corp__points p { color: var(--on-grad-dim); font-size: 0.9688rem; }
+  .corp__case {
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 3vw, 2rem);
+    display: grid;
+    gap: 1.25rem;
+    background: rgba(0,0,0,.18);
+  }
+  .corp__case h3 { font-size: 1.5rem; }
+  .corp__case p { color: var(--on-grad-dim); font-size: 0.9688rem; }
+  .corp__case .frame { aspect-ratio: 3 / 2; }
+  @media (max-width: 900px) { .corp__grid { grid-template-columns: 1fr; } }
+
+  /* A single stated minimum, the way the rest of the category does it.
+     Anchors the floor without capping what a large install can bill. */
+  .minimum {
+    position: relative;
+    margin-top: 2.25rem;
+    max-width: 46rem;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    padding: 1.3rem 1.6rem 1.3rem 2.1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 0.3rem;
+  }
+  .minimum::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--grad-brand);
+  }
+  .minimum strong {
+    font-family: var(--font-display);
+    font-size: 1.3125rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .minimum span {
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+
+  /* ============================================================
+     GALLERY &mdash; asymmetric on purpose
+     ============================================================ */
+  .work { background: var(--ground-3); }
+  .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; }
+  .g-a { grid-column: span 4; aspect-ratio: 16 / 10; }
+  .g-b { grid-column: span 2; aspect-ratio: 4 / 5; }
+  .g-c { grid-column: span 2; aspect-ratio: 1 / 1; }
+  .g-d { grid-column: span 2; aspect-ratio: 1 / 1; }
+  .g-e { grid-column: span 2; aspect-ratio: 1 / 1; }
+  .g-f { grid-column: span 3; aspect-ratio: 3 / 2; }
+  .g-g { grid-column: span 3; aspect-ratio: 3 / 2; }
+  @media (max-width: 880px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .g-a, .g-b, .g-c, .g-d, .g-e, .g-f, .g-g { grid-column: span 2; aspect-ratio: 3 / 2; }
+  }
+
+  /* ============================================================
+     STEPS &mdash; a real sequence, so the numbers carry information
+     ============================================================ */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 2.75rem); counter-reset: step; }
+  .step { display: grid; gap: 0.75rem; align-content: start; }
+  .step::before {
+    counter-increment: step;
+    content: counter(step, decimal-leading-zero);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--pink-deep);
+    padding-bottom: 0.85rem;
+    border-bottom: 3px solid transparent;
+    border-image: var(--grad-rule) 1;
+    width: fit-content;
+    min-width: 3.5rem;
+  }
+  .step h3 { font-size: 1.25rem; }
+  .step p { color: var(--ink-soft); font-size: 0.9688rem; }
+  @media (max-width: 880px) { .steps { grid-template-columns: 1fr; } }
+
+  /* ============================================================
+     ABOUT
+     ============================================================ */
+  .about { background: var(--ground-2); }
+  .about__grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .about__frame { aspect-ratio: 4 / 5; }
+  .about__body { display: grid; gap: 1.25rem; }
+  .about__body h2 { font-size: clamp(2rem, 3.8vw, 2.875rem); }
+  .about__body p { color: var(--ink-soft); max-width: 56ch; }
+  @media (max-width: 900px) { .about__grid { grid-template-columns: 1fr; } }
+
+  /* ============================================================
+     QUOTES
+     ============================================================ */
+  /* ============================================================
+     FAQ &mdash; native details/summary, no JS, keyboard-accessible
+     ============================================================ */
+  .faq { background: var(--ground-3); }
+  .faq__list { display: grid; gap: 0.875rem; max-width: 54rem; }
+  .faq details {
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .faq summary {
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    padding: 1.15rem 3.25rem 1.15rem 1.35rem;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "";
+    position: absolute;
+    right: 1.4rem;
+    top: 1.45rem;
+    width: 9px;
+    height: 9px;
+    border-right: 2.5px solid var(--pink-deep);
+    border-bottom: 2.5px solid var(--pink-deep);
+    transform: rotate(45deg);
+    transition: transform .2s ease;
+  }
+  .faq details[open] summary::after { transform: rotate(-135deg) translate(-3px, -3px); }
+  .faq details p {
+    padding: 0 1.35rem 1.35rem;
+    color: var(--ink-soft);
+    font-size: 0.9688rem;
+    max-width: 64ch;
+  }
+
+  /* ============================================================
+     TESTIMONIALS
+     Built in the shape of the finished component so it doubles as a
+     spec for what to collect. Deliberately empty &mdash; inventing
+     reviews for a real business is not on the table.
+     ============================================================ */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .quote {
+    border: 2px dashed var(--line);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+    min-height: 15rem;
+  }
+  .stars { display: flex; gap: 3px; }
+  .stars svg { width: 17px; height: 17px; }
+  .stars--ghost svg { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; opacity: .5; }
+  .quote p {
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.65;
+    letter-spacing: 0.03em;
+    color: var(--ink-soft);
+  }
+  .quote__person {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line-soft);
+  }
+  .quote__avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    flex: none;
+    border: 2px dashed var(--line);
+    display: grid;
+    place-content: center;
+    font-family: var(--font-ui);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+  .quote__lines { display: grid; gap: 6px; flex: 1; }
+  .quote__lines i { display: block; height: 8px; border-radius: 4px; background: var(--line); }
+  .quote__lines i:last-child { width: 55%; }
+
+  @media (max-width: 880px) { .quotes { grid-template-columns: 1fr; } }
+
+  /* ============================================================
+     FORM
+     ============================================================ */
+  .book { background: var(--ground-2); }
+  .book__grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .book__aside { display: grid; gap: 1rem; align-content: start; }
+  .book__aside h2 { font-size: clamp(2rem, 3.8vw, 2.875rem); }
+  .book__aside p { color: var(--ink-soft); max-width: 34ch; }
+
+  form {
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 22px;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    box-shadow: var(--shadow);
+    display: grid;
+    gap: 1.125rem;
+  }
+  .field { display: grid; gap: 0.4rem; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.125rem; }
+  label {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  input, select, textarea {
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    color: var(--ink);
+    background: var(--ground);
+    border: 2px solid var(--line);
+    border-radius: 12px;
+    padding: 0.75rem 0.875rem;
+    width: 100%;
+    transition: border-color .15s ease;
+  }
+  input:hover, select:hover, textarea:hover { border-color: var(--pink); }
+  textarea { resize: vertical; min-height: 6.5rem; line-height: 1.6; }
+  select { appearance: none; cursor: pointer; }
+  .field--select { position: relative; }
+  .field--select::after {
+    content: "";
+    position: absolute;
+    right: 1rem; bottom: 1.15rem;
+    width: 8px; height: 8px;
+    border-right: 2px solid var(--ink-soft);
+    border-bottom: 2px solid var(--ink-soft);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+  .form__note { font-family: var(--font-ui); font-size: 0.75rem; line-height: 1.6; color: var(--ink-soft); }
+  @media (max-width: 900px) { .book__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  .foot { background: var(--grad-deep); color: var(--on-grad); padding-block: clamp(3rem, 6vw, 4.5rem) 2rem; }
+  .foot__grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(255,255,255,.2);
+  }
+  .foot h3 {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .foot p { color: var(--on-grad-dim); font-size: 0.9375rem; max-width: 34ch; margin-top: 1rem; }
+  .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+  .foot ul a {
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    color: var(--on-grad);
+    transition: color .15s ease;
+  }
+  .foot ul a:hover { color: var(--gold); }
+  .foot__base {
+    padding-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    color: var(--on-grad-dim);
+  }
+  @media (max-width: 780px) { .foot__grid { grid-template-columns: 1fr; } }
+
+  /* ============================================================
+     BUILD NOTES &mdash; visible only in this draft
+     ============================================================ */
+  .note {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    line-height: 1.65;
+    font-weight: 600;
+    color: #2E1A2B;
+    background: #FFE9A8;
+    border-left: 4px solid var(--crimson);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    display: inline-block;
+    max-width: 64ch;
+  }
+  .note--block { display: block; margin-top: 1.75rem; }
+
+  /* ============================================================
+     SCROLL REVEAL
+     ============================================================ */
+  .reveal { opacity: 0; transform: translateY(22px); }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity .7s cubic-bezier(.2,.8,.3,1), transform .7s cubic-bezier(.2,.8,.3,1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .aura i { animation: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      transition-duration: .001ms !important;
+    }
+  }
+</style>
+
+<div class="announce">
+  Now booking corporate events across Miami-Dade &amp; Broward &mdash;
+  <a href="#corporate">see what that looks like</a>
+</div>
+
+<nav class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="#top">
+      <img class="logo logo--mark" src="assets/logo.png" alt="Party Fela"
+           onerror="this.outerHTML='&lt;span class=&quot;logo logo--mark logo-fb&quot; aria-label=&quot;Party Fela&quot;&gt;&lt;span&gt;&lt;b&gt;PF&lt;/b&gt;&lt;/span&gt;&lt;/span&gt;'" />
+      <span class="brand__name">Party Fela</span>
+    </a>
+    <div class="nav__links">
+      <a href="#services">What we do</a>
+      <a href="#corporate">Corporate</a>
+      <a href="#work">The work</a>
+      <a href="#process">How it works</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn--grad" href="#book">Request a date</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas class="mesh" data-mesh="brand" aria-hidden="true"></canvas>
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Miami &middot; Event styling &amp; production</p>
+      <h1>From first birthdays to <span class="grad-text">brand activations</span>.</h1>
+      <p class="lede">
+        Party Fela designs and builds celebrations across Miami &mdash; kids' parties,
+        baby showers, and corporate events. Tell us the date and the vibe.
+        We show up, build the room, and break it down when it's over.
+      </p>
+      <div class="hero__cta">
+        <a class="btn btn--grad" href="#book">Request a date</a>
+        <a class="btn btn--ghost" href="#work">See the work</a>
+      </div>
+    </div>
+    <div class="hero__logo">
+      <img class="logo logo--hero" src="assets/logo.png" alt="Party Fela &mdash; Custom Party Favors"
+           onerror="this.outerHTML='&lt;span class=&quot;logo logo--hero logo-fb&quot; aria-label=&quot;Party Fela &mdash; Custom Party Favors&quot;&gt;&lt;span&gt;&lt;b&gt;Party Fela&lt;/b&gt;&lt;i&gt;Custom Party Favors&lt;/i&gt;&lt;/span&gt;&lt;/span&gt;'" />
+    </div>
+  </div>
+</header>
+
+<div class="band reveal">
+  <div class="frame">
+    <p class="frame__label">
+      <span class="frame__tag">Wide hero photo</span>
+      Best full-room shot she has. Bright, wide, people in it &mdash;
+      shot from the entrance looking in.
+    </p>
+  </div>
+</div>
+
+<div class="strip" style="margin-top: clamp(3rem, 6vw, 5rem);">
+  <div class="wrap strip__inner">
+    <span><i class="strip__dot"></i>Kids' parties</span>
+    <span><i class="strip__dot"></i>Baby showers</span>
+    <span><i class="strip__dot"></i>Corporate &amp; brand events</span>
+    <span><i class="strip__dot"></i>Custom favors</span>
+  </div>
+</div>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">What we do</p>
+      <h2>Three kinds of rooms, one standard.</h2>
+      <p class="lede">
+        Every event gets the same treatment: a designed concept, a flat quote,
+        and a finished room before the first guest arrives.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card__top">
+          <div class="frame"><p class="frame__label"><span class="frame__tag">Photo</span>Kids' party &mdash; balloon arch or themed backdrop</p></div>
+          <div class="card__accent"></div>
+        </div>
+        <div class="card__body">
+          <h3>Kids' Parties</h3>
+          <p>
+            Themed setups built around whatever they're obsessed with this month.
+            Balloon installations, dessert tables, favors personalized with their
+            name and photo, and a backdrop the pictures will live on for years.
+          </p>
+          <p class="card__price">Themed installs &middot; favors &middot; backdrops</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__top">
+          <div class="frame"><p class="frame__label"><span class="frame__tag">Photo</span>Baby shower &mdash; styled table, full setup</p></div>
+          <div class="card__accent"></div>
+        </div>
+        <div class="card__body">
+          <h3>Baby Showers</h3>
+          <p>
+            Soft, styled, and ready for the camera. Coordinated palettes, grazing
+            and dessert tables, keepsake favors, and a room that's finished before
+            the first guest parks.
+          </p>
+          <p class="card__price">Palettes &middot; grazing tables &middot; keepsakes</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__top">
+          <div class="frame"><p class="frame__label"><span class="frame__tag">Photo</span>Gym event &mdash; the strongest corporate shot</p></div>
+          <div class="card__accent"></div>
+        </div>
+        <div class="card__body">
+          <h3>Corporate &amp; Brand Events</h3>
+          <p>
+            Member appreciation nights, grand openings, holiday parties, and brand
+            activations. Styled to your guidelines, scaled to your room, loaded in
+            and out around your hours.
+          </p>
+          <p class="card__price">Brand-matched &middot; scaled to your room</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="minimum reveal">
+      <strong>Full installations start at $350.</strong>
+      <span>Every event is quoted individually &mdash; tell us the date and the room, and you'll get one flat price.</span>
+    </div>
+
+    <p class="note note--block reveal">
+      BUILD NOTE &mdash; Confirm the $350 floor with Fela. One stated minimum is how the rest
+      of her category prices (Alora Event Design does exactly this); package grids are a
+      kids-entertainer pattern and would cap what she can bill for a large install. This also
+      replaces the "from $50" on Shopify, which tells a corporate buyer she's a favors vendor.
+    </p>
+  </div>
+</section>
+
+<section class="section corp" id="corporate">
+  <div class="wave-top from-ground" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,0 H1440 V26 C1338,70 1266,16 1150,42 C1010,73 934,12 796,38 C664,63 596,8 456,34 C332,57 198,10 84,42 C56,50 28,54 0,54 Z" />
+    </svg>
+  </div>
+  <canvas class="mesh" data-mesh="deep" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="corp__grid">
+      <div class="reveal">
+        <p class="eyebrow">Now booking</p>
+        <h2>Your brand, staged.</h2>
+        <p class="lede">
+          Corporate events run on a different set of rules than a birthday party &mdash;
+          approvals, brand guidelines, load-in windows, and a finance department.
+          We work inside all four.
+        </p>
+
+        <ul class="corp__points">
+          <li>
+            <h3>Built to your brand</h3>
+            <p>Palette, signage, and styling matched to your existing guidelines &mdash; not ours.</p>
+          </li>
+          <li>
+            <h3>Loaded in around your hours</h3>
+            <p>Setup and breakdown scheduled outside operating hours so you never close.</p>
+          </li>
+          <li>
+            <h3>Scaled to the room</h3>
+            <p>From a thirty-person staff appreciation to a full-floor member event.</p>
+          </li>
+          <li>
+            <h3>One quote, one invoice</h3>
+            <p>Flat pricing agreed up front. No hourly surprises, no line-item creep.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="corp__case reveal">
+        <p class="eyebrow">Recent work</p>
+        <h3>Member events for a Miami gym</h3>
+        <div class="frame frame--onDark">
+          <p class="frame__label">
+            <span class="frame__tag">Case study photo</span>
+            Wide shot of the gym installation &mdash; the one that shows scale
+          </p>
+        </div>
+        <p>
+          A run of member-facing events inside an active gym floor: branded styling,
+          balloon installations, and a setup built and struck between class blocks.
+        </p>
+        <div class="frame frame--onDark" style="aspect-ratio: 3 / 1;">
+          <p class="frame__label">
+            <span class="frame__tag">Detail shots</span>
+            Two or three close-ups &mdash; signage, table, favors
+          </p>
+        </div>
+        <a class="btn btn--light" href="#book">Get a corporate quote</a>
+      </div>
+    </div>
+
+    <p class="note note--block reveal">
+      BUILD NOTE &mdash; This is the most important section on the site and the emptiest.
+      Get from Fela: the gym's name (and permission to use it), how many people attended,
+      what she actually built, and every photo she has. One named client with real
+      numbers turns this from a claim into proof.
+    </p>
+  </div>
+</section>
+
+<section class="section work" id="work">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">The work</p>
+      <h2>Rooms we've built.</h2>
+      <p class="lede">
+        More on Instagram, updated after most events &mdash;
+        <a href="https://www.instagram.com/partyfela_/" target="_blank" rel="noopener">@partyfela_</a>.
+      </p>
+    </div>
+
+    <div class="gallery">
+      <div class="frame g-a reveal"><p class="frame__label"><span class="frame__tag">Hero of the grid</span>Best single image she owns &mdash; full room, wide</p></div>
+      <div class="frame g-b reveal"><p class="frame__label"><span class="frame__tag">Vertical</span>Balloon install, floor to ceiling</p></div>
+      <div class="frame g-c reveal"><p class="frame__label"><span class="frame__tag">Square</span>Dessert or grazing table</p></div>
+      <div class="frame g-d reveal"><p class="frame__label"><span class="frame__tag">Square</span>Favor detail, close crop</p></div>
+      <div class="frame g-e reveal"><p class="frame__label"><span class="frame__tag">Square</span>Kids mid-party, candid</p></div>
+      <div class="frame g-f reveal"><p class="frame__label"><span class="frame__tag">Wide</span>Baby shower, full setup</p></div>
+      <div class="frame g-g reveal"><p class="frame__label"><span class="frame__tag">Wide</span>Corporate / gym event</p></div>
+    </div>
+
+    <p class="note note--block reveal">
+      BUILD NOTE &mdash; Nine photos is the whole site. Priority order: the gym event,
+      one full-room kids' party, one baby shower. Landscape and well-lit beats posed.
+      Phone photos are fine if the room is bright.
+    </p>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wave-top from-ground3 wave-top--flip" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,0 H1440 V26 C1338,70 1266,16 1150,42 C1010,73 934,12 796,38 C664,63 596,8 456,34 C332,57 198,10 84,42 C56,50 28,54 0,54 Z" />
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps, start to done.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>Tell us about it</h3>
+        <p>Date, headcount, and what you're picturing. A saved Instagram folder and a color you like is more than enough to start.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Get a concept and a price</h3>
+        <p>A styled concept and a flat quote, usually back within two business days. Adjust it until it's right &mdash; the quote doesn't move once we agree.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Walk into a finished room</h3>
+        <p>We load in, build, and break down. Your only job on the day is showing up and being in the photos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="wave-top from-ground" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,0 H1440 V26 C1338,70 1266,16 1150,42 C1010,73 934,12 796,38 C664,63 596,8 456,34 C332,57 198,10 84,42 C56,50 28,54 0,54 Z" />
+    </svg>
+  </div>
+  <div class="wrap about__grid">
+    <div class="frame about__frame reveal">
+      <p class="frame__label">
+        <span class="frame__tag">Portrait</span>
+        Fela at an event, working &mdash; not a posed headshot
+      </p>
+    </div>
+    <div class="about__body reveal">
+      <p class="eyebrow">About</p>
+      <h2>The person behind the room.</h2>
+      <p>
+        Party Fela is a Miami event styling studio built on a simple idea: the person
+        throwing the party should get to enjoy it. What started with custom favors for
+        friends' kids grew into full event styling &mdash; and lately, into corporate rooms.
+      </p>
+      <p class="note">
+        BUILD NOTE &mdash; Replace this with Fela's own words. Ask her: how she started, how
+        long she's been doing it, her favorite event so far, and why she moved into
+        corporate work. Two short paragraphs in her voice will outperform anything
+        written for her.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="wave-top from-ground2" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,0 H1440 V26 C1338,70 1266,16 1150,42 C1010,73 934,12 796,38 C664,63 596,8 456,34 C332,57 198,10 84,42 C56,50 28,54 0,54 Z" />
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Questions</p>
+      <h2>The things people ask first.</h2>
+      <p class="lede">
+        Answered here so you don't have to send an email to find out.
+      </p>
+    </div>
+
+    <div class="faq__list">
+      <details class="reveal">
+        <summary>How far in advance should I book?</summary>
+        <p>
+          Two to four weeks is comfortable for most parties and showers; four to six for
+          larger corporate installs. Ask anyway if your date is sooner &mdash; last-minute
+          openings happen more often than you'd think.
+        </p>
+      </details>
+
+      <details class="reveal">
+        <summary>Do you set up and break down?</summary>
+        <p>
+          Both, always, and it's included in the quote. We arrive with everything, build on
+          site, and come back to strike it once the event ends. For offices and gyms we
+          schedule load-in and breakdown outside your operating hours.
+        </p>
+      </details>
+
+      <details class="reveal">
+        <summary>Can you match a specific theme or brand palette?</summary>
+        <p>
+          That's most of the job. Send a saved Instagram folder, a Pinterest board, the
+          invitation, or your company's brand guidelines, and we'll build to it.
+        </p>
+      </details>
+
+      <details class="reveal">
+        <summary>Do you require a deposit?</summary>
+        <p>
+          Yes. A deposit reserves your date and the balance is due before setup. The date
+          isn't held until the deposit clears.
+        </p>
+      </details>
+
+      <details class="reveal">
+        <summary>What if I need to cancel or reschedule?</summary>
+        <p>
+          Deposits are non-refundable, but a reschedule requested more than three weeks out
+          moves to a new date at no extra charge, subject to availability.
+        </p>
+      </details>
+
+      <details class="reveal">
+        <summary>What areas do you serve?</summary>
+        <p>
+          Miami-Dade and Broward. Anywhere further is usually still possible with a travel
+          fee &mdash; ask and we'll price it.
+        </p>
+      </details>
+    </div>
+
+    <p class="note note--block reveal">
+      BUILD NOTE &mdash; The lead time, deposit, cancellation, and travel answers are drafted
+      from category norms, not from Fela. She needs to confirm all four before launch, because
+      these become the terms she's held to. The rest are safe as written.
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wave-top from-ground3 wave-top--flip" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,0 H1440 V26 C1338,70 1266,16 1150,42 C1010,73 934,12 796,38 C664,63 596,8 456,34 C332,57 198,10 84,42 C56,50 28,54 0,54 Z" />
+    </svg>
+  </div>
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">What clients say</p>
+      <h2>Coming soon &mdash; and worth chasing.</h2>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal">
+        <span class="stars stars--ghost" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+        </span>
+        <p>EMPTY ON PURPOSE. Ask the gym for two sentences about working with her. Their name on this page is worth more than every other testimonial combined.</p>
+        <div class="quote__person">
+          <span class="quote__avatar">PHOTO</span>
+          <span class="quote__lines"><i></i><i></i></span>
+        </div>
+      </div>
+
+      <div class="quote reveal">
+        <span class="stars stars--ghost" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+        </span>
+        <p>Ask a recent kids' party client. Text them the day after the event, while they're still happy and the photos are fresh.</p>
+        <div class="quote__person">
+          <span class="quote__avatar">PHOTO</span>
+          <span class="quote__lines"><i></i><i></i></span>
+        </div>
+      </div>
+
+      <div class="quote reveal">
+        <span class="stars stars--ghost" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7 .9-5.1 4.8 1.3 7L12 18l-6.2 3.3 1.3-7L2 9.5l7-.9z"/></svg>
+        </span>
+        <p>Ask a baby shower host. A first name, last initial, and the event type is enough attribution to be credible.</p>
+        <div class="quote__person">
+          <span class="quote__avatar">PHOTO</span>
+          <span class="quote__lines"><i></i><i></i></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="note note--block reveal">
+      BUILD NOTE &mdash; Three real reviews with a face and a first name outperform any
+      design change on this page. If she has Google reviews, a rating badge belongs up in the
+      header; if she doesn't, starting one is worth an afternoon. Stars here are hollow on
+      purpose &mdash; nothing goes on this page until a real client actually said it.
+    </p>
+  </div>
+</section>
+
+<section class="section book" id="book">
+  <div class="wave-top from-ground" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,0 H1440 V26 C1338,70 1266,16 1150,42 C1010,73 934,12 796,38 C664,63 596,8 456,34 C332,57 198,10 84,42 C56,50 28,54 0,54 Z" />
+    </svg>
+  </div>
+  <div class="wrap book__grid">
+    <div class="book__aside reveal">
+      <p class="eyebrow">Request a date</p>
+      <h2>Let's talk about your event.</h2>
+      <p>Fill this out and you'll get a concept and a flat quote back, usually within two business days.</p>
+      <p class="note">
+        BUILD NOTE &mdash; This currently opens a pre-filled email. Say the word and I'll
+        wire it into the JotForm she already uses, so entries land where she's used
+        to seeing them.
+      </p>
+    </div>
+
+    <form id="inquiry" class="reveal" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" />
+        </div>
+        <div class="field field--select">
+          <label for="type">Event type</label>
+          <select id="type" name="type" required>
+            <option value="">Choose one&hellip;</option>
+            <option>Kids' party</option>
+            <option>Baby shower</option>
+            <option>Corporate / brand event</option>
+            <option>Custom favors only</option>
+            <option>Something else</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="date">Event date</label>
+          <input id="date" name="date" type="date" />
+        </div>
+        <div class="field">
+          <label for="guests">Guest count</label>
+          <input id="guests" name="guests" type="number" min="1" inputmode="numeric" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="where">Where</label>
+          <input id="where" name="where" type="text" placeholder="Neighborhood or venue" />
+        </div>
+        <div class="field field--select">
+          <label for="budget">Budget range</label>
+          <select id="budget" name="budget">
+            <option value="">Choose one&hellip;</option>
+            <option>Under $500</option>
+            <option>$500 &ndash; $1,500</option>
+            <option>$1,500 &ndash; $3,000</option>
+            <option>$3,000 &ndash; $7,500</option>
+            <option>$7,500+</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="details">Tell us about it</label>
+        <textarea id="details" name="details" placeholder="Theme, colors, must-haves, anything you've already booked&hellip;"></textarea>
+      </div>
+
+      <button class="btn btn--grad" type="submit">Send request</button>
+      <p class="form__note" id="formNote">We reply to every inquiry, usually within two business days.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <img class="logo logo--foot" src="assets/logo.png" alt="Party Fela"
+             onerror="this.outerHTML='&lt;span class=&quot;logo logo--foot logo-fb&quot; aria-label=&quot;Party Fela&quot;&gt;&lt;span&gt;&lt;b&gt;PF&lt;/b&gt;&lt;/span&gt;&lt;/span&gt;'" />
+        <p>
+          Event styling and production for kids' parties, baby showers, and
+          corporate events across Miami-Dade and Broward.
+        </p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#services">What we do</a></li>
+          <li><a href="#corporate">Corporate events</a></li>
+          <li><a href="#work">The work</a></li>
+          <li><a href="#book">Request a date</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/partyfela_/" target="_blank" rel="noopener">Instagram @partyfela_</a></li>
+          <li><a href="https://www.partyfela.com/" target="_blank" rel="noopener">Shop party favors</a></li>
+          <li><a href="#book">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>&copy; 2026 Party Fela &middot; Miami, FL</span>
+      <span>Serving Miami-Dade &amp; Broward</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ------------------------------------------------------------
+     Living gradient. A WebGL mesh whose color field is driven by
+     two levels of domain-warped fractal noise, so it drifts and
+     folds organically instead of sliding between two fixed states.
+     The CSS gradient underneath is the fallback and always paints
+     first, so no-WebGL and reduced-motion still look finished.
+     ------------------------------------------------------------ */
+  (function () {
+    var canvases = document.querySelectorAll('canvas.mesh');
+    if (!canvases.length) return;
+
+    var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    var VERT =
+      'attribute vec2 a_pos;' +
+      'void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }';
+
+    var FRAG = [
+      'precision mediump float;',
+      'uniform vec2 u_res;',
+      'uniform float u_time;',
+      'uniform float u_alpha;',
+      'uniform float u_mode;',
+      'uniform vec3 u_c1;',
+      'uniform vec3 u_c2;',
+      'uniform vec3 u_c3;',
+      'uniform vec3 u_c4;',
+
+      'vec2 hash2(vec2 p){',
+      '  p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));',
+      '  return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);',
+      '}',
+
+      'float noise(vec2 p){',
+      '  vec2 i = floor(p);',
+      '  vec2 f = fract(p);',
+      '  vec2 u = f * f * (3.0 - 2.0 * f);',
+      '  return mix(mix(dot(hash2(i + vec2(0.0, 0.0)), f - vec2(0.0, 0.0)),',
+      '                 dot(hash2(i + vec2(1.0, 0.0)), f - vec2(1.0, 0.0)), u.x),',
+      '             mix(dot(hash2(i + vec2(0.0, 1.0)), f - vec2(0.0, 1.0)),',
+      '                 dot(hash2(i + vec2(1.0, 1.0)), f - vec2(1.0, 1.0)), u.x), u.y);',
+      '}',
+
+      'float fbm(vec2 p){',
+      '  float v = 0.0;',
+      '  float a = 0.5;',
+      '  for (int i = 0; i < 4; i++){',
+      '    v += a * noise(p);',
+      '    p = p * 2.02;',
+      '    a *= 0.5;',
+      '  }',
+      '  return v;',
+      '}',
+
+      'void main(){',
+      '  vec2 uv = gl_FragCoord.xy / u_res;',
+      '  float ar = u_res.x / max(u_res.y, 1.0);',
+      '  vec2 p = vec2(uv.x * ar, uv.y) * 1.5;',
+      '  float t = u_time * 0.075;',
+
+      /* two warps: the first bends the field, the second bends the bend */
+      '  vec2 q = vec2(fbm(p + t * 0.60),',
+      '                fbm(p + vec2(5.2, 1.3) - t * 0.45));',
+      '  vec2 r = vec2(fbm(p + 1.8 * q + vec2(1.7, 9.2) + t * 0.40),',
+      '                fbm(p + 1.8 * q + vec2(8.3, 2.8) - t * 0.35));',
+      '  float f = fbm(p + 2.2 * r);',
+      '  float n = clamp(f * 0.5 + 0.5, 0.0, 1.0);',
+
+      /* keep the logo\'s left-to-right pink -> gold sweep under the noise */
+      '  float g = clamp(uv.x * 0.60 + n * 0.62 + r.x * 0.18, 0.0, 1.0);',
+      '  vec3 col = mix(u_c1, u_c2, smoothstep(0.0, 0.40, g));',
+      '  col = mix(col, u_c3, smoothstep(0.34, 0.72, g));',
+      '  col = mix(col, u_c4, smoothstep(0.66, 1.0, g));',
+
+      '  float a = u_alpha;',
+      '  if (u_mode < 0.5) {',
+      /* Ramp toward wherever the logo actually sits: to the right on a
+         landscape hero, to the top once the layout stacks on a phone.
+         The noise wobbles the boundary so the edge breathes instead of
+         sitting on a straight line. */
+      '    float axis = mix(uv.x, 1.0 - uv.y, step(ar, 1.0));',
+      '    a *= smoothstep(0.34, 0.80, axis + 0.26 * (n - 0.5));',
+      '    a *= 0.78 + 0.32 * n;',
+      '  }',
+      '  gl_FragColor = vec4(col, clamp(a, 0.0, 1.0));',
+      '}'
+    ].join('\n');
+
+    function toRgb(value, fallback) {
+      var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec((value || '').trim());
+      if (!m) return fallback;
+      return [
+        parseInt(m[1], 16) / 255,
+        parseInt(m[2], 16) / 255,
+        parseInt(m[3], 16) / 255
+      ];
+    }
+
+    function readPalette(kind) {
+      var cs = getComputedStyle(document.documentElement);
+      var pick = function (token, fallback) {
+        return toRgb(cs.getPropertyValue(token), fallback);
+      };
+      if (kind === 'deep') {
+        return [
+          pick('--deep-1', [0.29, 0.08, 0.32]),
+          pick('--deep-2', [0.56, 0.10, 0.37]),
+          pick('--deep-3', [0.76, 0.22, 0.36]),
+          pick('--deep-4', [0.88, 0.42, 0.42])
+        ];
+      }
+      return [
+        pick('--pink', [1.0, 0.31, 0.66]),
+        pick('--coral', [1.0, 0.49, 0.59]),
+        pick('--mango', [1.0, 0.66, 0.37]),
+        pick('--gold', [1.0, 0.80, 0.33])
+      ];
+    }
+
+    function compile(gl, type, src) {
+      var sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    function Mesh(canvas) {
+      var kind = canvas.getAttribute('data-mesh') === 'deep' ? 'deep' : 'brand';
+      var host = canvas.parentElement;
+
+      var gl = canvas.getContext('webgl', {
+        alpha: true,
+        premultipliedAlpha: false,
+        antialias: false,
+        depth: false,
+        stencil: false,
+        powerPreference: 'low-power'
+      }) || canvas.getContext('experimental-webgl', {
+        alpha: true, premultipliedAlpha: false, antialias: false
+      });
+      if (!gl) return null;
+
+      var vs = compile(gl, gl.VERTEX_SHADER, VERT);
+      var fs = compile(gl, gl.FRAGMENT_SHADER, FRAG);
+      if (!vs || !fs) return null;
+
+      var prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+      gl.useProgram(prog);
+
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      var U = {
+        res: gl.getUniformLocation(prog, 'u_res'),
+        time: gl.getUniformLocation(prog, 'u_time'),
+        alpha: gl.getUniformLocation(prog, 'u_alpha'),
+        mode: gl.getUniformLocation(prog, 'u_mode'),
+        c1: gl.getUniformLocation(prog, 'u_c1'),
+        c2: gl.getUniformLocation(prog, 'u_c2'),
+        c3: gl.getUniformLocation(prog, 'u_c3'),
+        c4: gl.getUniformLocation(prog, 'u_c4')
+      };
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.clearColor(0, 0, 0, 0);
+
+      /* The field is all low-frequency, so half resolution is free quality. */
+      var SCALE = 0.5;
+      var time = 0;
+      var last = 0;
+      var visible = false;
+      var raf = 0;
+
+      function resize() {
+        var r = host.getBoundingClientRect();
+        var w = Math.max(1, Math.round(r.width * SCALE));
+        var h = Math.max(1, Math.round(r.height * SCALE));
+        if (canvas.width === w && canvas.height === h) return;
+        canvas.width = w;
+        canvas.height = h;
+        gl.viewport(0, 0, w, h);
+      }
+
+      function palette() {
+        var c = readPalette(kind);
+        gl.useProgram(prog);
+        gl.uniform3fv(U.c1, c[0]);
+        gl.uniform3fv(U.c2, c[1]);
+        gl.uniform3fv(U.c3, c[2]);
+        gl.uniform3fv(U.c4, c[3]);
+      }
+
+      function paint() {
+        gl.useProgram(prog);
+        gl.uniform2f(U.res, canvas.width, canvas.height);
+        gl.uniform1f(U.time, time);
+        gl.uniform1f(U.alpha, kind === 'deep' ? 1.0 : 0.92);
+        gl.uniform1f(U.mode, kind === 'deep' ? 1.0 : 0.0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+
+      function frame(now) {
+        raf = 0;
+        if (!visible) return;
+        var dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016;
+        last = now;
+        time += dt;
+        paint();
+        raf = requestAnimationFrame(frame);
+      }
+
+      function play() {
+        if (raf || !visible) return;
+        last = 0;
+        raf = requestAnimationFrame(frame);
+      }
+
+      function pause() {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      }
+
+      function still() {
+        resize();
+        palette();
+        time = 12;
+        paint();
+      }
+
+      resize();
+      palette();
+
+      if (reduceQuery.matches) {
+        still();
+      } else {
+        visible = true;
+        paint();
+        play();
+      }
+      canvas.classList.add('is-live');
+      if (host.classList.contains('hero')) host.classList.add('mesh-live');
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            visible = e.isIntersecting && !reduceQuery.matches;
+            if (visible) play(); else pause();
+          });
+        }, { rootMargin: '120px' }).observe(host);
+      }
+
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(function () {
+          resize();
+          if (!visible || reduceQuery.matches) paint();
+        }).observe(host);
+      } else {
+        window.addEventListener('resize', function () { resize(); });
+      }
+
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) pause();
+        else if (visible) play();
+      });
+
+      var onTheme = function () {
+        palette();
+        if (reduceQuery.matches) still();
+      };
+      if (darkQuery.addEventListener) darkQuery.addEventListener('change', onTheme);
+      else if (darkQuery.addListener) darkQuery.addListener(onTheme);
+
+      var onReduce = function () {
+        if (reduceQuery.matches) { visible = false; pause(); still(); }
+        else { visible = true; play(); }
+      };
+      if (reduceQuery.addEventListener) reduceQuery.addEventListener('change', onReduce);
+
+      return true;
+    }
+
+    Array.prototype.forEach.call(canvases, function (c) {
+      try { Mesh(c); } catch (err) { /* CSS gradient stays as the fallback */ }
+    });
+  })();
+
+  /* Scroll reveal &mdash; one gentle fade-up, nothing more. */
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!items.length) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !('IntersectionObserver' in window)) {
+      items.forEach(function (el) { el.classList.add('is-in'); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var el = entry.target;
+        var siblings = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, function (c) {
+          return c.classList.contains('reveal');
+        }) : [];
+        var i = Math.min(siblings.indexOf(el), 5);
+        el.style.transitionDelay = (i > 0 ? i * 90 : 0) + 'ms';
+        el.classList.add('is-in');
+        io.unobserve(el);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+
+    items.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* Inquiry form &mdash; composes a pre-filled email.
+     Swap for JotForm when Fela is ready to receive entries there. */
+  (function () {
+    var form = document.getElementById('inquiry');
+    var note = document.getElementById('formNote');
+    if (!form) return;
+
+    var INBOX = 'hello@partyfela.com'; // BUILD NOTE: replace with Fela's real inbox
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var get = function (id) {
+        var el = document.getElementById(id);
+        return el && el.value ? el.value.trim() : '';
+      };
+
+      if (!get('name') || !get('email') || !get('type')) {
+        note.textContent = 'Add your name, email, and event type so we can get back to you.';
+        note.style.color = 'var(--crimson)';
+        return;
+      }
+
+      var lines = [
+        'Name: ' + get('name'),
+        'Email: ' + get('email'),
+        'Phone: ' + (get('phone') || 'Not provided'),
+        'Event type: ' + get('type'),
+        'Date: ' + (get('date') || 'Not set'),
+        'Guests: ' + (get('guests') || 'Not provided'),
+        'Where: ' + (get('where') || 'Not provided'),
+        'Budget: ' + (get('budget') || 'Not specified'),
+        '',
+        'Details:',
+        get('details') || 'Not provided'
+      ];
+
+      window.location.href = 'mailto:' + INBOX +
+        '?subject=' + encodeURIComponent(get('type') + ' inquiry &mdash; ' + get('name')) +
+        '&body=' + encodeURIComponent(lines.join('\n'));
+
+      note.textContent = 'Opening your email app with the request filled in &mdash; just hit send.';
+      note.style.color = 'var(--ink-soft)';
+    });
+  })();
+</script>
